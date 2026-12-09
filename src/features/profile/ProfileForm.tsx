@@ -1,10 +1,8 @@
 import { useState } from 'react';
 import {
-  ActivityIndicator,
   Alert,
   KeyboardAvoidingView,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
   Switch,
@@ -14,7 +12,9 @@ import {
 } from 'react-native';
 
 import { AvatarPicker } from '@/components/AvatarPicker';
+import { Button } from '@/components/Button';
 import { useAuth } from '@/features/auth/AuthProvider';
+import { colors, radius } from '@/theme';
 
 import { removeOldAvatar, uploadAvatar } from './avatar';
 import { friendlyError, useProfile } from './ProfileProvider';
@@ -132,6 +132,7 @@ export function ProfileForm({ mode, onDone }: Props) {
             maxLength={20}
             placeholder="bijvoorbeeld iron_ruben"
             editable={!busy}
+            placeholderTextColor={colors.textMuted}
           />
           <Text style={styles.hint}>3 tot 20 tekens: letters, cijfers en _</Text>
         </View>
@@ -147,6 +148,7 @@ export function ProfileForm({ mode, onDone }: Props) {
               placeholder="DD-MM-JJJJ"
               maxLength={10}
               editable={!busy}
+            placeholderTextColor={colors.textMuted}
             />
             <Text style={styles.hint}>
               Minimaal 16 jaar. Alleen jij ziet dit, en je kunt het later niet meer wijzigen.
@@ -163,6 +165,7 @@ export function ProfileForm({ mode, onDone }: Props) {
             keyboardType="decimal-pad"
             placeholder="bijvoorbeeld 82,5"
             editable={!busy}
+            placeholderTextColor={colors.textMuted}
           />
         </View>
 
@@ -173,7 +176,12 @@ export function ProfileForm({ mode, onDone }: Props) {
               Je clan ziet je gewicht altijd. Met deze optie aan kan iedereen het zien.
             </Text>
           </View>
-          <Switch value={weightPublic} onValueChange={setWeightPublic} disabled={busy} />
+          <Switch
+            value={weightPublic}
+            onValueChange={setWeightPublic}
+            disabled={busy}
+            trackColor={switchColors}
+          />
         </View>
 
         {isOnboarding ? (
@@ -185,19 +193,23 @@ export function ProfileForm({ mode, onDone }: Props) {
                 beschreven in de privacyverklaring. De verklaring volgt binnenkort.
               </Text>
             </View>
-            <Switch value={consent} onValueChange={setConsent} disabled={busy} />
+            <Switch
+              value={consent}
+              onValueChange={setConsent}
+              disabled={busy}
+              trackColor={switchColors}
+            />
           </View>
         ) : null}
 
         {error ? <Text style={styles.error}>{error}</Text> : null}
 
-        <Pressable style={[styles.submit, busy && styles.disabled]} onPress={onSubmit} disabled={busy}>
-          {busy ? (
-            <ActivityIndicator color="#fff" />
-          ) : (
-            <Text style={styles.submitText}>{isOnboarding ? 'Profiel opslaan' : 'Wijzigingen opslaan'}</Text>
-          )}
-        </Pressable>
+        <Button
+          title={isOnboarding ? 'Profiel opslaan' : 'Wijzigingen opslaan'}
+          onPress={onSubmit}
+          busy={busy}
+          fullWidth
+        />
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -206,19 +218,20 @@ export function ProfileForm({ mode, onDone }: Props) {
 const styles = StyleSheet.create({
   container: { padding: 24, gap: 20 },
   field: { gap: 6 },
-  label: { fontSize: 15, fontWeight: '600' },
-  hint: { fontSize: 12, color: '#666' },
+  label: { fontSize: 15, fontWeight: '600', color: colors.text },
+  hint: { fontSize: 12, color: colors.textMuted },
   input: {
     borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 8,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    color: colors.text,
+    borderRadius: radius.small,
     paddingVertical: 10,
     paddingHorizontal: 12,
     fontSize: 16,
   },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  error: { color: '#c62828' },
-  submit: { backgroundColor: '#1a73e8', paddingVertical: 14, borderRadius: 10, alignItems: 'center' },
-  submitText: { color: '#fff', fontSize: 16, fontWeight: '600' },
-  disabled: { opacity: 0.6 },
+  error: { color: colors.danger },
 });
+
+const switchColors = { false: colors.border, true: colors.accent };

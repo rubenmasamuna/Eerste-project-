@@ -1,6 +1,8 @@
-import { Alert, Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Image, StyleSheet, Text, View } from 'react-native';
 
+import { Button } from '@/components/Button';
 import { pickFromLibrary, takeWithCamera } from '@/features/profile/avatar';
+import { colors } from '@/theme';
 
 type Props = {
   /** Het adres van de gekozen foto (lokaal of van internet), of null als er nog geen is. */
@@ -30,18 +32,18 @@ export function AvatarPicker({ uri, onChange, disabled }: Props) {
         </View>
       )}
       <View style={styles.buttons}>
-        <Pressable
-          style={[styles.button, disabled && styles.disabled]}
+        <Button
+          title="Kies uit galerij"
+          variant="secondary"
           disabled={disabled}
-          onPress={() => run(pickFromLibrary)}>
-          <Text style={styles.buttonText}>Kies uit galerij</Text>
-        </Pressable>
-        <Pressable
-          style={[styles.button, disabled && styles.disabled]}
+          onPress={() => run(pickFromLibrary)}
+        />
+        <Button
+          title="Maak een foto"
+          variant="secondary"
           disabled={disabled}
-          onPress={() => run(takeWithCamera)}>
-          <Text style={styles.buttonText}>Maak een foto</Text>
-        </Pressable>
+          onPress={() => run(takeWithCamera)}
+        />
       </View>
     </View>
   );
@@ -49,11 +51,15 @@ export function AvatarPicker({ uri, onChange, disabled }: Props) {
 
 const styles = StyleSheet.create({
   wrapper: { alignItems: 'center', gap: 12 },
-  avatar: { width: 120, height: 120, borderRadius: 60, backgroundColor: '#e0e0e0' },
+  avatar: {
+    width: 120,
+    height: 120,
+    borderRadius: 60,
+    backgroundColor: colors.surface,
+    borderWidth: 2,
+    borderColor: colors.accent,
+  },
   placeholder: { alignItems: 'center', justifyContent: 'center' },
-  placeholderText: { color: '#777' },
+  placeholderText: { color: colors.textMuted },
   buttons: { flexDirection: 'row', gap: 8 },
-  button: { backgroundColor: '#eee', paddingVertical: 10, paddingHorizontal: 14, borderRadius: 8 },
-  buttonText: { fontWeight: '600' },
-  disabled: { opacity: 0.5 },
 });

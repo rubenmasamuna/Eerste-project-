@@ -1,8 +1,10 @@
-import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Alert, StyleSheet, Text, View } from 'react-native';
 
+import { Button } from '@/components/Button';
+import { Screen } from '@/components/Screen';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { ProfileForm } from '@/features/profile/ProfileForm';
+import { colors } from '@/theme';
 
 // Eerste keer na het inloggen: maak je profiel af. Daarna stuurt de navigatie je vanzelf door.
 export default function Onboarding() {
@@ -17,24 +19,19 @@ export default function Onboarding() {
   }
 
   return (
-    <SafeAreaView style={styles.container}>
+    <Screen>
       <View style={styles.header}>
         <Text style={styles.title}>Maak je profiel</Text>
         <Text style={styles.subtitle}>Nog een paar dingen, dan ben je klaar.</Text>
       </View>
       <ProfileForm mode="onboarding" />
-      <Pressable style={styles.signOut} onPress={onSignOut}>
-        <Text style={styles.signOutText}>Uitloggen</Text>
-      </Pressable>
-    </SafeAreaView>
+      <Button title="Uitloggen" variant="ghost" onPress={onSignOut} />
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1 },
   header: { paddingHorizontal: 24, paddingTop: 16, gap: 4 },
-  title: { fontSize: 26, fontWeight: '800' },
-  subtitle: { fontSize: 15, color: '#666' },
-  signOut: { alignItems: 'center', padding: 12 },
-  signOutText: { color: '#666', textDecorationLine: 'underline' },
+  title: { fontSize: 26, fontWeight: '800', color: colors.text },
+  subtitle: { fontSize: 15, color: colors.textMuted },
 });

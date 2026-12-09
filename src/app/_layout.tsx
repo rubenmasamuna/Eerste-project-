@@ -4,6 +4,7 @@ import { ActivityIndicator, View } from 'react-native';
 
 import { AuthProvider, useAuth } from '@/features/auth/AuthProvider';
 import { ProfileProvider, useProfile } from '@/features/profile/ProfileProvider';
+import { colors } from '@/theme';
 
 // Kiest welke schermen je mag zien:
 // niet ingelogd -> inloggen, ingelogd maar profiel niet af -> onboarding, anders de app.
@@ -13,8 +14,14 @@ function RootNavigator() {
 
   if (authLoading || (session && profileLoading)) {
     return (
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-        <ActivityIndicator />
+      <View
+        style={{
+          flex: 1,
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: colors.background,
+        }}>
+        <ActivityIndicator color={colors.accent} />
       </View>
     );
   }
@@ -22,7 +29,7 @@ function RootNavigator() {
   const profileComplete = !!profile?.onboarded_at;
 
   return (
-    <Stack screenOptions={{ headerShown: false }}>
+    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
       <Stack.Protected guard={!session}>
         <Stack.Screen name="login" />
       </Stack.Protected>
@@ -41,7 +48,7 @@ export default function RootLayout() {
   return (
     <AuthProvider>
       <ProfileProvider>
-        <StatusBar style="auto" />
+        <StatusBar style="light" />
         <RootNavigator />
       </ProfileProvider>
     </AuthProvider>
