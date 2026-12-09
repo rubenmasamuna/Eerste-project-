@@ -1,5 +1,4 @@
 import type { Session } from '@supabase/supabase-js';
-import Constants, { ExecutionEnvironment } from 'expo-constants';
 import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
@@ -36,18 +35,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const signInWithGoogle = useCallback(async () => {
-    // Het adres waar Google/Supabase naar terugkeert na het inloggen.
-    // Expo Go kan alleen exp://-adressen openen. Een eigen build gebruikt gymwars://.
-    const inExpoGo =
-      Constants.executionEnvironment === ExecutionEnvironment.StoreClient || !!Constants.expoGoConfig;
-    // In Expo Go bouwen we het adres zelf op: exp://<computer-adres>:<poort>/--/auth/callback
-    const hostUri = Constants.expoConfig?.hostUri;
-    const redirectTo =
-      inExpoGo && hostUri
-        ? `exp://${hostUri}/--/auth/callback`
-        : Linking.createURL('auth/callback');
-    console.log('[auth] omgeving =', Constants.executionEnvironment, '| inExpoGo =', inExpoGo);
-    console.log('[auth] redirectTo =', redirectTo);
+    // Het adres waar Google/Supabase naar terugkeert: gymwars://auth/callback
+    const redirectTo = Linking.createURL('auth/callback');
 
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
@@ -57,7 +46,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (!data?.url) throw new Error('Geen inlog-adres ontvangen van Supabase.');
 
     const result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
-    console.log('[auth] browser-resultaat =', result.type, 'url' in result ? result.url : '');
     if (result.type !== 'success') return; // geannuleerd door de gebruiker
 
     const code = new URL(result.url).searchParams.get('code');
