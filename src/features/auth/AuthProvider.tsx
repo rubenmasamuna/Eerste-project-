@@ -38,7 +38,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signInWithGoogle = useCallback(async () => {
     // Het adres waar Google/Supabase naar terugkeert na het inloggen.
     // Expo Go kan alleen exp://-adressen openen. Een eigen build gebruikt gymwars://.
-    const inExpoGo = Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
+    const inExpoGo =
+      Constants.executionEnvironment === ExecutionEnvironment.StoreClient || !!Constants.expoGoConfig;
     const redirectTo = Linking.createURL('auth/callback', inExpoGo ? { scheme: 'exp' } : undefined);
     console.log('[auth] omgeving =', Constants.executionEnvironment, '| inExpoGo =', inExpoGo);
     console.log('[auth] redirectTo =', redirectTo);
