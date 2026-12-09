@@ -1,26 +1,14 @@
-import { useEffect, useState } from 'react';
-import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { Alert, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useAuth } from '@/features/auth/AuthProvider';
-import { supabase } from '@/lib/supabase';
+import { useProfile } from '@/features/profile/ProfileProvider';
 
 // Welkomstscherm na het inloggen.
 export default function Welcome() {
-  const { session, signOut } = useAuth();
-  const [name, setName] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!session) return;
-    // Haal je eigen profiel op (RLS zorgt dat je alleen je eigen rij ziet).
-    supabase
-      .from('profiles')
-      .select('full_name')
-      .eq('id', session.user.id)
-      .maybeSingle()
-      .then(({ data }) => {
-        setName(data?.full_name ?? session.user.user_metadata?.full_name ?? null);
-      });
-  }, [session]);
+  const { signOut } = useAuth();
+  const { profile } = useProfile();
+  const name = profile?.username ?? profile?.full_name ?? null;
 
   async function onSignOut() {
     try {
@@ -32,8 +20,12 @@ export default function Welcome() {
 
   return (
     <View style={styles.container}>
+      {profile?.avatar_url ? <Image source={{ uri: profile.avatar_url }} style={styles.avatar} /> : null}
       <Text style={styles.title}>Welkom{name ? `, ${name}` : ''}!</Text>
       <Text style={styles.subtitle}>Je bent ingelogd bij Gym Wars.</Text>
+      <Pressable style={styles.primary} onPress={() => router.push('/profile')}>
+        <Text style={styles.buttonText}>Mijn profiel</Text>
+      </Pressable>
       <Pressable style={styles.button} onPress={onSignOut}>
         <Text style={styles.buttonText}>Uitloggen</Text>
       </Pressable>
@@ -43,8 +35,10 @@ export default function Welcome() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 12 },
+  avatar: { width: 96, height: 96, borderRadius: 48, backgroundColor: '#e0e0e0' },
   title: { fontSize: 28, fontWeight: '800', textAlign: 'center' },
   subtitle: { fontSize: 16, color: '#666', marginBottom: 24 },
+  primary: { backgroundColor: '#1a73e8', paddingVertical: 14, paddingHorizontal: 28, borderRadius: 10 },
   button: { backgroundColor: '#333', paddingVertical: 14, paddingHorizontal: 28, borderRadius: 10 },
   buttonText: { color: '#fff', fontSize: 16, fontWeight: '600' },
 });
