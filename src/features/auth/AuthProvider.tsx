@@ -1,4 +1,5 @@
 import type { Session } from '@supabase/supabase-js';
+import Constants, { ExecutionEnvironment } from 'expo-constants';
 import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
@@ -36,7 +37,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signInWithGoogle = useCallback(async () => {
     // Het adres waar Google/Supabase naar terugkeert na het inloggen.
-    const redirectTo = Linking.createURL('auth/callback');
+    // Expo Go kan alleen exp://-adressen openen. Een eigen build gebruikt gymwars://.
+    const inExpoGo = Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
+    const redirectTo = Linking.createURL('auth/callback', inExpoGo ? { scheme: 'exp' } : undefined);
     console.log('[auth] redirectTo =', redirectTo);
 
     const { data, error } = await supabase.auth.signInWithOAuth({
