@@ -40,7 +40,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // Expo Go kan alleen exp://-adressen openen. Een eigen build gebruikt gymwars://.
     const inExpoGo =
       Constants.executionEnvironment === ExecutionEnvironment.StoreClient || !!Constants.expoGoConfig;
-    const redirectTo = Linking.createURL('auth/callback', inExpoGo ? { scheme: 'exp' } : undefined);
+    // In Expo Go bouwen we het adres zelf op: exp://<computer-adres>:<poort>/--/auth/callback
+    const hostUri = Constants.expoConfig?.hostUri;
+    const redirectTo =
+      inExpoGo && hostUri
+        ? `exp://${hostUri}/--/auth/callback`
+        : Linking.createURL('auth/callback');
     console.log('[auth] omgeving =', Constants.executionEnvironment, '| inExpoGo =', inExpoGo);
     console.log('[auth] redirectTo =', redirectTo);
 
