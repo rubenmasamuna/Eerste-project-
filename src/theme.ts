@@ -1,3 +1,4 @@
+import type { VideoSource } from 'expo-video';
 import type { ImageSourcePropType } from 'react-native';
 
 // Alle kleuren en maten van de app staan hier. Pas je iets aan, dan verandert het overal.
@@ -21,3 +22,11 @@ export const radius = { small: 8, medium: 12, round: 999 };
  *   require('../assets/images/background.jpg')
  */
 export const backgroundImage: ImageSourcePropType | null = null;
+
+/**
+ * Optionele bewegende achtergrond: een korte video zonder geluid die steeds herhaalt.
+ * Nu: geen video, dus niets te zien.
+ * Straks: zet je bestand in assets/videos/ en vervang null door
+ *   require('../assets/videos/background.mp4')
+ */
+export const backgroundVideo: VideoSource | null = null;

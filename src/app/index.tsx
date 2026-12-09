@@ -22,7 +22,7 @@ export default function Welcome() {
   }
 
   return (
-    <Screen>
+    <Screen animated>
       <View style={styles.container}>
         {profile?.avatar_url ? (
           <Image source={{ uri: profile.avatar_url }} style={styles.avatar} />
