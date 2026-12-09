@@ -1,4 +1,12 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 
 import { useAuth } from '@/features/auth/AuthProvider';
 import { supabase } from '@/lib/supabase';
@@ -42,12 +50,17 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
   const { session } = useAuth();
   const userId = session?.user.id ?? null;
   const [profile, setProfile] = useState<Profile | null>(null);
-  const [loading, setLoading] = useState(true);
+  // Voor welke gebruiker is het profiel al opgehaald? Zolang dat niet de huidige gebruiker is,
+  // zijn we "aan het laden". Zo is er geen moment waarop de app denkt dat het profiel leeg is.
+  const [fetchedFor, setFetchedFor] = useState<string | null>(null);
+  const latestUserId = useRef<string | null>(null);
+  latestUserId.current = userId;
+  const loading = !!userId && fetchedFor !== userId;
 
   const refresh = useCallback(async () => {
     if (!userId) {
       setProfile(null);
-      setLoading(false);
+      setFetchedFor(null);
       return;
     }
     // RLS zorgt dat je hier alleen je eigen rij terugkrijgt.
@@ -58,13 +71,13 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
       )
       .eq('id', userId)
       .maybeSingle();
+    if (latestUserId.current !== userId) return; // intussen is iemand anders ingelogd
     if (error) console.warn('Profiel laden mislukt:', error.message);
     setProfile((data as Profile | null) ?? null);
-    setLoading(false);
+    setFetchedFor(userId);
   }, [userId]);
 
   useEffect(() => {
-    setLoading(true);
     refresh();
   }, [refresh]);
 
