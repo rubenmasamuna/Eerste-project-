@@ -37,6 +37,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signInWithGoogle = useCallback(async () => {
     // Het adres waar Google/Supabase naar terugkeert na het inloggen.
     const redirectTo = Linking.createURL('auth/callback');
+    console.log('[auth] redirectTo =', redirectTo);
 
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
@@ -46,6 +47,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (!data?.url) throw new Error('Geen inlog-adres ontvangen van Supabase.');
 
     const result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
+    console.log('[auth] browser-resultaat =', result.type, 'url' in result ? result.url : '');
     if (result.type !== 'success') return; // geannuleerd door de gebruiker
 
     const code = new URL(result.url).searchParams.get('code');
