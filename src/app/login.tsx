@@ -23,7 +23,7 @@ export default function Login() {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Gym Wars</Text>
-      <Text style={styles.subtitle}>De kantine van je gym</Text>
+      <Text style={styles.subtitle}>Vorm een clan. Claim je gym.</Text>
 
       <Pressable style={[styles.button, busy && styles.disabled]} onPress={onPress} disabled={busy}>
         {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.buttonText}>Inloggen met Google</Text>}
