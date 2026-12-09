@@ -40,6 +40,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // Expo Go kan alleen exp://-adressen openen. Een eigen build gebruikt gymwars://.
     const inExpoGo = Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
     const redirectTo = Linking.createURL('auth/callback', inExpoGo ? { scheme: 'exp' } : undefined);
+    console.log('[auth] omgeving =', Constants.executionEnvironment, '| inExpoGo =', inExpoGo);
     console.log('[auth] redirectTo =', redirectTo);
 
     const { data, error } = await supabase.auth.signInWithOAuth({
