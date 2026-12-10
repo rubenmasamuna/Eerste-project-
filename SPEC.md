@@ -22,7 +22,7 @@ Versie 1 draait om clans, scores en de gym als ontmoetingsplek; muziek en deals 
 | Scores en seizoenen | Versie 1 |
 | Challenges, titels en badges | Versie 1 |
 | Controle en meldingen | Versie 1 |
-| Tijdlijn per gym | Versie 1 |
+| Social hub (tijdlijn per gym en clan, met likes en reacties) | Versie 1 |
 | Clan-chat | Versie 1 |
 | Muziekpagina (links naar Spotify, eigen stemmen) | Later |
 | Deals van merken en supermarkten | Later |
@@ -88,14 +88,17 @@ Scores worden gecontroleerd met GPS-check-ins en videobewijs; de rest gaat op ve
 - **Melden:** een clan kan een score van een andere clan melden. De melding is gekoppeld aan het bewijs van die score.
 - **Na een melding:** de score wordt bevroren. Zonder bewijs binnen 48 uur vervalt hij. Komt er wel bewijs, dan beoordeelt de tegenstander het. Komen de clans er niet uit, dan kunnen ze het doorzetten naar een externe beoordeling door het Gym Wars-team, binnen 5 dagen. Tot die uitspraak blijft de score bevroren.
 
-## Tijdlijn per gym
+## Social hub (tijdlijn per gym en clan)
 
-Elke gym heeft een tijdlijn die alleen leden van die gym zien, met alles rond hun gym en clans.
+De social hub is de tijdlijn van de app: één plek waar je posts van leden van je gym en je clan voorbij ziet komen. Wat jij te zien krijgt, hangt af van de privacy-instelling die de auteur bij die post koos.
 
+- **Wie ziet wat:** de auteur kiest per post wie hem mag zien (zie Open punten voor de precieze niveaus). In de hub zie je alleen posts waarvoor jij mag kijken. Dezelfde regel geldt op profielen.
 - **Automatisch:** nieuwe PR's en gewonnen challenges.
-- **Eigen posts:** clans plaatsen posts om te flexen en elkaar uit te dagen.
+- **Eigen posts:** leden en clans plaatsen posts om te flexen en elkaar uit te dagen.
 - **Foto's:** leden kiezen per foto of ze die met de gym of alleen met hun clan delen.
-- **Interactie:** reacties en likes.
+- **Liken:** iedere lezer die de post mag zien, kan hem liken.
+- **Reageren:** iedere lezer die de post mag zien, kan reageren. Reacties zijn zichtbaar voor dezelfde mensen als de post.
+- **Eigen inhoud:** je kunt je eigen posts en reacties verwijderen.
 - **Moderatie (voorstel):** meldknop voor ongepaste posts en reacties.
 
 ## Profielen en volgen
@@ -147,10 +150,19 @@ Bouwvolgorde:
 7. Scoreboard per gym en seizoenen
 8. Challenges, titels en badges
 9. Videobewijs en meldingen
-10. Tijdlijn per gym
+10. Social hub: posts van gym en clan, privacy per post, likes en reacties
 11. Clan-chat
 12. Beveiligingscheck, privacy, testen en publiceren via TestFlight en Google Play
 
 ## Open punten
 
-Alle open punten zijn beslist en verwerkt in de spec. Nieuwe vragen die tijdens het bouwen opkomen, komen hier.
+Alle eerdere open punten zijn beslist en verwerkt in de spec. Nieuwe vragen die tijdens het bouwen opkomen, komen hier.
+
+**Social hub (nog te beslissen voor stap 10):**
+
+- **Zichtbaarheidsniveaus per post:** welke keuzes heeft de auteur? Voorstel: alleen mijn clan, mijn gym, openbaar. Niveau "openbaar" botst met de regel dat alleen gymleden de tijdlijn zien: zien niet-gymleden openbare posts alleen op het profiel van de auteur, of ook ergens in de hub?
+- **Standaardkeuze:** welk niveau staat voorgeselecteerd bij een nieuwe post? Voorstel: alleen mijn clan, zodat niemand per ongeluk te veel deelt.
+- **Zichtbaarheid wijzigen:** mag een auteur het niveau achteraf aanpassen? En wat gebeurt er met bestaande likes en reacties als een post kleiner wordt gedeeld?
+- **Inhoud van een post:** alleen tekst en foto's, of ook korte video's?
+- **Reacties:** een niveau diep, of mogen reacties op reacties?
+- **Blokkeren:** mag je posts en reacties van een geblokkeerd lid uit je hub weren?
