@@ -42,10 +42,9 @@ function RootNavigator() {
         <Stack.Screen name="choose-gym" />
       </Stack.Protected>
       <Stack.Protected guard={!!session && profileComplete && hasHomeGym}>
-        <Stack.Screen name="index" />
-        <Stack.Screen name="profile" />
-        <Stack.Screen name="map" />
-        <Stack.Screen name="clan" />
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="edit-profile" />
+        <Stack.Screen name="settings" />
         <Stack.Screen name="clans" />
         <Stack.Screen name="create-clan" />
       </Stack.Protected>

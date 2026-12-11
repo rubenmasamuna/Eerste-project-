@@ -303,7 +303,6 @@ export default function ClanScreen() {
           </>
         ) : null}
         {clan ? <Button title="Clan verlaten" variant="secondary" onPress={onLeave} disabled={busy} fullWidth /> : null}
-        <Button title="Terug" variant="ghost" onPress={() => router.back()} />
       </ScrollView>
     </Screen>
   );
