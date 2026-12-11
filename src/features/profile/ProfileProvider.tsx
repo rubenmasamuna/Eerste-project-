@@ -1,3 +1,4 @@
+import { AppState } from 'react-native';
 import {
   createContext,
   useCallback,
@@ -30,6 +31,16 @@ export type Profile = {
   home_gym: Gym | null;
 };
 
+/** Een gym-aanvraag waar de gebruiker op wacht (en die hij als home gym wil). */
+export type WaitingGym = {
+  request_id: string;
+  request_name: string;
+  request_city: string | null;
+  supporters: number;
+  needed: number;
+  expires_at: string;
+};
+
 /** Zet een rij uit de database om naar een Profile. Het home gym komt als 1 gym (of als lijst met 1 gym) binnen. */
 function toProfile(row: unknown): Profile {
   const r = row as Omit<Profile, 'home_gym'> & { home_gym: Gym | Gym[] | null };
@@ -54,6 +65,7 @@ export type ProfilePatch = Partial<
 
 type ProfileContextValue = {
   profile: Profile | null;
+  waiting: WaitingGym | null;
   loading: boolean;
   refresh: () => Promise<void>;
   updateProfile: (patch: ProfilePatch) => Promise<void>;
@@ -65,6 +77,7 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
   const { session } = useAuth();
   const userId = session?.user.id ?? null;
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [waiting, setWaiting] = useState<WaitingGym | null>(null);
   // Voor welke gebruiker is het profiel al opgehaald? Zolang dat niet de huidige gebruiker is,
   // zijn we "aan het laden". Zo is er geen moment waarop de app denkt dat het profiel leeg is.
   const [fetchedFor, setFetchedFor] = useState<string | null>(null);
@@ -79,19 +92,29 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
       return;
     }
     // RLS zorgt dat je hier alleen je eigen rij terugkrijgt.
-    const { data, error } = await supabase
-      .from('profiles')
-      .select(PROFILE_SELECT)
-      .eq('id', userId)
-      .maybeSingle();
+    const [{ data, error }, waitingRes] = await Promise.all([
+      supabase.from('profiles').select(PROFILE_SELECT).eq('id', userId).maybeSingle(),
+      supabase.rpc('my_waiting_gym'),
+    ]);
     if (latestUserId.current !== userId) return; // intussen is iemand anders ingelogd
     if (error) console.warn('Profiel laden mislukt:', error.message);
+    if (waitingRes.error) console.warn('Wachtende gym laden mislukt:', waitingRes.error.message);
+    const w = (waitingRes.data ?? []) as WaitingGym[];
+    setWaiting(w[0] ?? null);
     setProfile(data ? toProfile(data) : null);
     setFetchedFor(userId);
   }, [userId]);
 
   useEffect(() => {
     refresh();
+  }, [refresh]);
+
+  // Als je terugkomt in de app, kijken we of je aanvraag intussen live is gegaan.
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') refresh();
+    });
+    return () => sub.remove();
   }, [refresh]);
 
   const updateProfile = useCallback(
@@ -110,8 +133,8 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
   );
 
   const value = useMemo(
-    () => ({ profile, loading, refresh, updateProfile }),
-    [profile, loading, refresh, updateProfile],
+    () => ({ profile, waiting, loading, refresh, updateProfile }),
+    [profile, waiting, loading, refresh, updateProfile],
   );
 
   return <ProfileContext.Provider value={value}>{children}</ProfileContext.Provider>;

@@ -10,7 +10,7 @@ import { colors } from '@/theme';
 // niet ingelogd -> inloggen, profiel niet af -> onboarding, geen home gym -> gym kiezen, anders de app.
 function RootNavigator() {
   const { session, loading: authLoading } = useAuth();
-  const { profile, loading: profileLoading } = useProfile();
+  const { profile, waiting, loading: profileLoading } = useProfile();
 
   if (authLoading || (session && profileLoading)) {
     return (
@@ -27,7 +27,8 @@ function RootNavigator() {
   }
 
   const profileComplete = !!profile?.onboarded_at;
-  const hasHomeGym = !!profile?.home_gym_id;
+  // Wachten op een aanvraag telt als "klaar": je mag de app al gebruiken.
+  const hasHomeGym = !!profile?.home_gym_id || !!waiting;
 
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
@@ -44,6 +45,10 @@ function RootNavigator() {
         <Stack.Screen name="index" />
         <Stack.Screen name="profile" />
         <Stack.Screen name="map" />
+      </Stack.Protected>
+      <Stack.Protected guard={!!session && profileComplete}>
+        <Stack.Screen name="request-gym" />
+        <Stack.Screen name="my-requests" />
       </Stack.Protected>
     </Stack>
   );

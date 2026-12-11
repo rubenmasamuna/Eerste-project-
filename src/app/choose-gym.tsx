@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, StyleSheet, Text, View } from 'react-native';
 
@@ -75,6 +76,7 @@ export default function ChooseGym() {
         </View>
       </View>
       {view === 'list' ? <GymPicker onSelect={onSelect} disabled={busy} /> : <GymMap onChoose={onSelect} disabled={busy} />}
+      <Button title="Mijn gym staat er niet bij" variant="secondary" onPress={() => router.push('/request-gym')} />
       <Button title="Uitloggen" variant="ghost" onPress={onSignOut} />
     </Screen>
   );

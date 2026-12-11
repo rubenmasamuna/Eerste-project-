@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Alert, Image, StyleSheet, Text, View } from 'react-native';
+import { Alert, Image, Share, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
@@ -10,7 +10,7 @@ import { colors } from '@/theme';
 // Welkomstscherm na het inloggen.
 export default function Welcome() {
   const { signOut } = useAuth();
-  const { profile } = useProfile();
+  const { profile, waiting } = useProfile();
   const name = profile?.username ?? profile?.full_name ?? null;
 
   async function onSignOut() {
@@ -18,6 +18,17 @@ export default function Welcome() {
       await signOut();
     } catch (e) {
       Alert.alert('Uitloggen mislukt', e instanceof Error ? e.message : 'Probeer het opnieuw.');
+    }
+  }
+
+  async function onShare() {
+    if (!waiting) return;
+    try {
+      await Share.share({
+        message: `Ik heb ${waiting.request_name} aangevraagd in Gym Wars. Train jij daar ook? Steun de aanvraag in de app: Vorm een clan. Claim je gym.`,
+      });
+    } catch {
+      // Delen geannuleerd of mislukt: niets aan de hand.
     }
   }
 
@@ -29,9 +40,23 @@ export default function Welcome() {
         ) : null}
         <Text style={styles.title}>Welkom{name ? `, ${name}` : ''}!</Text>
         <Text style={styles.subtitle}>
-          {profile?.home_gym ? `Word jij de beste van ${profile.home_gym.name}?` : 'Je bent ingelogd bij Gym Wars.'}
+          {profile?.home_gym
+            ? `Word jij de beste van ${profile.home_gym.name}?`
+            : waiting
+              ? `Word jij de beste van ${waiting.request_name}?`
+              : 'Je bent ingelogd bij Gym Wars.'}
         </Text>
+        {!profile?.home_gym && waiting ? (
+          <View style={styles.waitBox}>
+            <Text style={styles.waitText}>
+              Je gym wacht op steun: {waiting.supporters} van {waiting.needed}
+            </Text>
+            <Button title="Vraag je gymvrienden om steun" onPress={onShare} fullWidth />
+          </View>
+        ) : null}
         <Button title="Gyms op de kaart" onPress={() => router.push('/map')} fullWidth />
+        <Button title="Gym ontbreekt? Vraag hem aan" variant="secondary" onPress={() => router.push('/request-gym')} fullWidth />
+        <Button title="Mijn aanvragen" variant="secondary" onPress={() => router.push('/my-requests')} fullWidth />
         <Button title="Mijn profiel" variant="secondary" onPress={() => router.push('/profile')} fullWidth />
         <Button title="Uitloggen" variant="secondary" onPress={onSignOut} fullWidth />
       </View>
@@ -50,5 +75,7 @@ const styles = StyleSheet.create({
     borderColor: colors.accent,
   },
   title: { fontSize: 28, fontWeight: '800', textAlign: 'center', color: colors.text },
+  waitBox: { width: '100%', gap: 10, marginBottom: 12 },
+  waitText: { color: colors.text, textAlign: 'center', fontWeight: '700' },
   subtitle: { fontSize: 16, color: colors.textMuted, marginBottom: 24 },
 });
