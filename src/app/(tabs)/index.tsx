@@ -1,19 +1,18 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { Logo } from '@/components/Logo';
 import { Screen } from '@/components/Screen';
 import { colors, radius } from '@/theme';
 
 // Tijdlijn (social hub). De posts komen in stap 10.
 export default function Timeline() {
   return (
-    <Screen animated dim={0.65}>
+    <Screen>
       <View style={styles.container}>
-        <Logo fraction={0.35} />
+        <Text style={styles.header}>Tijdlijn</Text>
         <View style={styles.card}>
-          <Text style={styles.title}>Tijdlijn</Text>
+          <Text style={styles.title}>Komt binnenkort</Text>
           <Text style={styles.text}>
-            Hier komen straks de posts van leden van je gym en je clan, met likes en reacties. Dit komt binnenkort.
+            Hier komen straks de posts van leden van je gym en je clan, met likes en reacties.
           </Text>
         </View>
       </View>
@@ -22,16 +21,16 @@ export default function Timeline() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 24 },
+  container: { flex: 1, padding: 24, gap: 16 },
+  header: { color: colors.text, fontSize: 26, fontWeight: '800' },
   card: {
-    backgroundColor: 'rgba(21, 27, 43, 0.85)',
+    backgroundColor: colors.surface,
     borderColor: colors.border,
     borderWidth: 1,
     borderRadius: radius.medium,
     padding: 20,
     gap: 8,
-    width: '100%',
   },
-  title: { color: colors.text, fontSize: 22, fontWeight: '800' },
+  title: { color: colors.text, fontSize: 18, fontWeight: '700' },
   text: { color: colors.textMuted, fontSize: 15, lineHeight: 21 },
 });
