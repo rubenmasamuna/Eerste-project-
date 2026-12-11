@@ -24,7 +24,7 @@ export default function Login() {
   }
 
   return (
-    <Screen animated>
+    <Screen animated dim={0.2}>
       <View style={styles.container}>
         <Text style={styles.title}>Gym Wars</Text>
         <Text style={styles.subtitle}>Vorm een clan. Claim je gym.</Text>
