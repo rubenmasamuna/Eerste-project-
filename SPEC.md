@@ -1,10 +1,10 @@
-# Gym Wars – Spec versie 1
+# Apex Society – Spec versie 1
 
 Dec 9, 2026 · @Ruben
 
 ## Concept
 
-Gym Wars is de kantine van je gym: regulars vormen clans, pinnen hun gym als home base en strijden om titels en badges op het scoreboard van die gym.
+Apex Society is de kantine van je gym: regulars vormen clans, pinnen hun gym als home base en strijden om titels en badges op het scoreboard van die gym.
 
 - **Doelgroep:** vaste sporters, mannen en vrouwen, die naast trainen ook herkenning, rivaliteit en een groep zoeken.
 - **Gevoel:** de kantine van de middelbare school. Je kent de gezichten, hebt een vaste tafel en weet wie bij welke groep hoort.
@@ -86,7 +86,7 @@ Scores worden gecontroleerd met GPS-check-ins en videobewijs; de rest gaat op ve
 - **Videobewijs:** verplicht bij een PR.
 - **Vertrouwen:** overige scores tellen zonder bewijs vooraf.
 - **Melden:** een clan kan een score van een andere clan melden. De melding is gekoppeld aan het bewijs van die score.
-- **Na een melding:** de score wordt bevroren. Zonder bewijs binnen 48 uur vervalt hij. Komt er wel bewijs, dan beoordeelt de tegenstander het. Komen de clans er niet uit, dan kunnen ze het doorzetten naar een externe beoordeling door het Gym Wars-team, binnen 5 dagen. Tot die uitspraak blijft de score bevroren.
+- **Na een melding:** de score wordt bevroren. Zonder bewijs binnen 48 uur vervalt hij. Komt er wel bewijs, dan beoordeelt de tegenstander het. Komen de clans er niet uit, dan kunnen ze het doorzetten naar een externe beoordeling door het Apex Society-team, binnen 5 dagen. Tot die uitspraak blijft de score bevroren.
 
 ## Social hub (tijdlijn per gym en clan)
 
@@ -148,6 +148,7 @@ Bouwvolgorde:
 5. Clans: oprichten, uitnodigen, aanvragen en goedkeuren
 6. GPS-check-ins en scores loggen
 7. Scoreboard per gym en seizoenen
+7b. Trainingen invoeren (sets en herhalingen) voor totaal volume en PR's op de vijf vaste lifts
 8. Challenges, titels en badges
 9. Videobewijs en meldingen
 10. Social hub: posts van gym en clan, privacy per post, likes en reacties

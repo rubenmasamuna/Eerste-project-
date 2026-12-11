@@ -37,6 +37,8 @@ export type MyClan = {
   max_members: number;
   is_leader: boolean;
   pending_requests: number;
+  clan_points: number;
+  clan_score: number;
 };
 
 export type ClanMember = {

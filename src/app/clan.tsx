@@ -166,6 +166,13 @@ export default function ClanScreen() {
               {clan.gym_city ? `, ${clan.gym_city}` : ''} · {clan.member_count} van {clan.max_members} leden
             </Text>
 
+            <View style={styles.card}>
+              <Text style={styles.name}>Clanscore: {clan.clan_score}</Text>
+              <Text style={styles.meta}>
+                {clan.clan_points} punten van alle check-ins, gedeeld door {clan.member_count} leden.
+              </Text>
+            </View>
+
             {choosingSuccessor ? (
               <View style={styles.card}>
                 <Text style={styles.name}>Wie wordt de nieuwe leider?</Text>

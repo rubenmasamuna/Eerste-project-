@@ -1,9 +1,11 @@
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { Alert, Image, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Logo } from '@/components/Logo';
 import { Screen } from '@/components/Screen';
+import { checkIn, myCheckinStats, type CheckinStats } from '@/features/checkin/api';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useProfile } from '@/features/profile/ProfileProvider';
 import { colors } from '@/theme';
@@ -19,6 +21,48 @@ export default function Welcome() {
       await signOut();
     } catch (e) {
       Alert.alert('Uitloggen mislukt', e instanceof Error ? e.message : 'Probeer het opnieuw.');
+    }
+  }
+
+  const [stats, setStats] = useState<CheckinStats | null>(null);
+  const [checkingIn, setCheckingIn] = useState(false);
+  const hasHomeGym = !!profile?.home_gym_id;
+
+  const loadStats = useCallback(async () => {
+    try {
+      setStats(await myCheckinStats());
+    } catch (e) {
+      console.warn('Check-in stand laden mislukt:', e instanceof Error ? e.message : e);
+    }
+  }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (hasHomeGym) loadStats();
+    }, [hasHomeGym, loadStats]),
+  );
+
+  async function onCheckIn() {
+    setCheckingIn(true);
+    try {
+      const res = await checkIn();
+      if (res.result === 'ok') {
+        Alert.alert('Ingecheckt!', `+${res.points} punten. Je zit nu op ${res.total_points} punten (${res.total_checkins} check-ins).`);
+      } else if (res.result === 'too_far') {
+        Alert.alert(
+          'Je bent nog niet bij je gym',
+          res.distance_m != null
+            ? `Je bent ongeveer ${res.distance_m} meter van je home gym. Kom binnen ${res.radius_m} meter om in te checken.`
+            : 'Kom dichter bij je home gym om in te checken.',
+        );
+      } else {
+        Alert.alert('Al ingecheckt', 'Je hebt vandaag al ingecheckt. Morgen weer!');
+      }
+      await loadStats();
+    } catch (e) {
+      Alert.alert('Inchecken mislukt', e instanceof Error ? e.message : (e as { message?: string })?.message ?? 'Probeer het opnieuw.');
+    } finally {
+      setCheckingIn(false);
     }
   }
 
@@ -56,6 +100,22 @@ export default function Welcome() {
               Je gym wacht op steun: {waiting.supporters} van {waiting.needed}
             </Text>
             <Button title="Vraag je gymvrienden om steun" onPress={onShare} fullWidth />
+          </View>
+        ) : null}
+        {hasHomeGym ? (
+          <View style={styles.waitBox}>
+            <Button
+              title={stats?.checked_in_today ? 'Vandaag ingecheckt ✓' : 'Check in'}
+              onPress={onCheckIn}
+              busy={checkingIn}
+              disabled={!!stats?.checked_in_today}
+              fullWidth
+            />
+            {stats ? (
+              <Text style={styles.waitText}>
+                {stats.total_points} punten · {stats.total_checkins} check-ins
+              </Text>
+            ) : null}
           </View>
         ) : null}
         <Button title="Gyms op de kaart" onPress={() => router.push('/map')} fullWidth />
