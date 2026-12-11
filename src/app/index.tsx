@@ -29,7 +29,7 @@ export default function Welcome() {
         ) : null}
         <Text style={styles.title}>Welkom{name ? `, ${name}` : ''}!</Text>
         <Text style={styles.subtitle}>
-          {profile?.home_gym ? `Home gym: ${profile.home_gym.name}` : 'Je bent ingelogd bij Gym Wars.'}
+          {profile?.home_gym ? `Word jij de beste van ${profile.home_gym.name}?` : 'Je bent ingelogd bij Gym Wars.'}
         </Text>
         <Button title="Mijn profiel" onPress={() => router.push('/profile')} fullWidth />
         <Button title="Uitloggen" variant="secondary" onPress={onSignOut} fullWidth />
