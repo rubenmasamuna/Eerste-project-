@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Gym Wars",
-    "slug": "gym-wars",
+    "name": "Apex Society",
+    "slug": "apex-society",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "gymwars",
+    "scheme": "apexsociety",
     "userInterfaceStyle": "dark",
     "backgroundColor": "#0B0F1A",
     "android": {
@@ -16,7 +16,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "nl.gymwars.app"
+      "package": "nl.apexsociety.app"
     },
     "web": {
       "output": "single",
@@ -35,8 +35,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Gym Wars heeft toegang tot je foto's nodig om een profielfoto te kiezen.",
-          "cameraPermission": "Gym Wars gebruikt je camera om een profielfoto te maken.",
+          "photosPermission": "Apex Society heeft toegang tot je foto's nodig om een profielfoto te kiezen.",
+          "cameraPermission": "Apex Society gebruikt je camera om een profielfoto te maken.",
           "microphonePermission": false
         }
       ],
@@ -44,7 +44,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Gym Wars gebruikt je locatie één keer om gyms bij jou in de buurt te tonen. Je locatie wordt niet opgeslagen."
+          "locationWhenInUsePermission": "Apex Society gebruikt je locatie één keer om gyms bij jou in de buurt te tonen. Je locatie wordt niet opgeslagen."
         }
       ]
     ],

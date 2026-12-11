@@ -25,7 +25,7 @@ export default function Welcome() {
     if (!waiting) return;
     try {
       await Share.share({
-        message: `Ik heb ${waiting.request_name} aangevraagd in Gym Wars. Train jij daar ook? Steun de aanvraag in de app: Vorm een clan. Claim je gym.`,
+        message: `Ik heb ${waiting.request_name} aangevraagd in Apex Society. Train jij daar ook? Steun de aanvraag in de app: Vorm een clan. Claim je gym.`,
       });
     } catch {
       // Delen geannuleerd of mislukt: niets aan de hand.
@@ -45,7 +45,7 @@ export default function Welcome() {
             ? `Word jij de beste van ${profile.home_gym.name}?`
             : waiting
               ? `Word jij de beste van ${waiting.request_name}?`
-              : 'Je bent ingelogd bij Gym Wars.'}
+              : 'Je bent ingelogd bij Apex Society.'}
         </Text>
         {!profile?.home_gym && waiting ? (
           <View style={styles.waitBox}>

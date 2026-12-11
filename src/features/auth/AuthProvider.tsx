@@ -35,7 +35,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const signInWithGoogle = useCallback(async () => {
-    // Het adres waar Google/Supabase naar terugkeert: gymwars://auth/callback
+    // Het adres waar Google/Supabase naar terugkeert: apexsociety://auth/callback
     const redirectTo = Linking.createURL('auth/callback');
 
     const { data, error } = await supabase.auth.signInWithOAuth({

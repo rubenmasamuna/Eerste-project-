@@ -78,7 +78,7 @@ async function fetchFromOverpass() {
           method: 'POST',
           headers: {
             'Content-Type': 'application/x-www-form-urlencoded',
-            'User-Agent': 'gym-wars-import/1.0',
+            'User-Agent': 'apex-society-import/1.0',
           },
           body: new URLSearchParams({ data: QUERY }),
         });

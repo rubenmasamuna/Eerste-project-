@@ -59,7 +59,7 @@ export function checkBirthDate(value: string): BirthDateCheck {
     return {
       ok: false,
       tooYoung: true,
-      message: `Je moet minimaal ${MIN_AGE} jaar zijn om Gym Wars te gebruiken.`,
+      message: `Je moet minimaal ${MIN_AGE} jaar zijn om Apex Society te gebruiken.`,
     };
   }
   return { ok: true, iso: parsed.iso };
