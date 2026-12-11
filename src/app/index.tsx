@@ -28,7 +28,9 @@ export default function Welcome() {
           <Image source={{ uri: profile.avatar_url }} style={styles.avatar} />
         ) : null}
         <Text style={styles.title}>Welkom{name ? `, ${name}` : ''}!</Text>
-        <Text style={styles.subtitle}>Je bent ingelogd bij Gym Wars.</Text>
+        <Text style={styles.subtitle}>
+          {profile?.home_gym ? `Home gym: ${profile.home_gym.name}` : 'Je bent ingelogd bij Gym Wars.'}
+        </Text>
         <Button title="Mijn profiel" onPress={() => router.push('/profile')} fullWidth />
         <Button title="Uitloggen" variant="secondary" onPress={onSignOut} fullWidth />
       </View>

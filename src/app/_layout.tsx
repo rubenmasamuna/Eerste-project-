@@ -7,7 +7,7 @@ import { ProfileProvider, useProfile } from '@/features/profile/ProfileProvider'
 import { colors } from '@/theme';
 
 // Kiest welke schermen je mag zien:
-// niet ingelogd -> inloggen, ingelogd maar profiel niet af -> onboarding, anders de app.
+// niet ingelogd -> inloggen, profiel niet af -> onboarding, geen home gym -> gym kiezen, anders de app.
 function RootNavigator() {
   const { session, loading: authLoading } = useAuth();
   const { profile, loading: profileLoading } = useProfile();
@@ -27,6 +27,7 @@ function RootNavigator() {
   }
 
   const profileComplete = !!profile?.onboarded_at;
+  const hasHomeGym = !!profile?.home_gym_id;
 
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
@@ -36,7 +37,10 @@ function RootNavigator() {
       <Stack.Protected guard={!!session && !profileComplete}>
         <Stack.Screen name="onboarding" />
       </Stack.Protected>
-      <Stack.Protected guard={!!session && profileComplete}>
+      <Stack.Protected guard={!!session && profileComplete && !hasHomeGym}>
+        <Stack.Screen name="choose-gym" />
+      </Stack.Protected>
+      <Stack.Protected guard={!!session && profileComplete && hasHomeGym}>
         <Stack.Screen name="index" />
         <Stack.Screen name="profile" />
       </Stack.Protected>

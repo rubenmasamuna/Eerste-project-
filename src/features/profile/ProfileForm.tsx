@@ -14,6 +14,7 @@ import {
 import { AvatarPicker } from '@/components/AvatarPicker';
 import { Button } from '@/components/Button';
 import { useAuth } from '@/features/auth/AuthProvider';
+import { formatAddress } from '@/features/gyms/api';
 import { colors, radius } from '@/theme';
 
 import { removeOldAvatar, uploadAvatar } from './avatar';
@@ -121,6 +122,17 @@ export function ProfileForm({ mode, onDone }: Props) {
           }}
         />
 
+        {!isOnboarding && profile?.home_gym ? (
+          <View style={styles.field}>
+            <Text style={styles.label}>Home gym</Text>
+            <Text style={styles.value}>{profile.home_gym.name}</Text>
+            {formatAddress(profile.home_gym) ? (
+              <Text style={styles.hint}>{formatAddress(profile.home_gym)}</Text>
+            ) : null}
+            <Text style={styles.hint}>Wisselen van home gym kan nu nog niet.</Text>
+          </View>
+        ) : null}
+
         <View style={styles.field}>
           <Text style={styles.label}>Gebruikersnaam</Text>
           <TextInput
@@ -220,6 +232,7 @@ const styles = StyleSheet.create({
   field: { gap: 6 },
   label: { fontSize: 15, fontWeight: '600', color: colors.text },
   hint: { fontSize: 12, color: colors.textMuted },
+  value: { fontSize: 16, color: colors.text },
   input: {
     borderWidth: 1,
     borderColor: colors.border,

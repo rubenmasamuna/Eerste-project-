@@ -39,6 +39,12 @@
           "cameraPermission": "Gym Wars gebruikt je camera om een profielfoto te maken.",
           "microphonePermission": false
         }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Gym Wars gebruikt je locatie één keer om gyms bij jou in de buurt te tonen. Je locatie wordt niet opgeslagen."
+        }
       ]
     ],
     "experiments": {

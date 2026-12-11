@@ -9,7 +9,12 @@ import {
 } from 'react';
 
 import { useAuth } from '@/features/auth/AuthProvider';
+import type { Gym } from '@/features/gyms/api';
 import { supabase } from '@/lib/supabase';
+
+// Welke velden we ophalen, inclusief de gegevens van je home gym.
+const PROFILE_SELECT =
+  'id, full_name, username, avatar_url, date_of_birth, weight_kg, weight_public, consent_at, onboarded_at, home_gym_id, home_gym:gyms!home_gym_id(id, name, city, street)';
 
 export type Profile = {
   id: string;
@@ -21,7 +26,16 @@ export type Profile = {
   weight_public: boolean;
   consent_at: string | null;
   onboarded_at: string | null;
+  home_gym_id: string | null;
+  home_gym: Gym | null;
 };
+
+/** Zet een rij uit de database om naar een Profile. Het home gym komt als 1 gym (of als lijst met 1 gym) binnen. */
+function toProfile(row: unknown): Profile {
+  const r = row as Omit<Profile, 'home_gym'> & { home_gym: Gym | Gym[] | null };
+  const gym = Array.isArray(r.home_gym) ? (r.home_gym[0] ?? null) : r.home_gym;
+  return { ...r, home_gym: gym ?? null };
+}
 
 /** Velden die de gebruiker zelf mag aanpassen. */
 export type ProfilePatch = Partial<
@@ -34,6 +48,7 @@ export type ProfilePatch = Partial<
     | 'weight_public'
     | 'consent_at'
     | 'onboarded_at'
+    | 'home_gym_id'
   >
 >;
 
@@ -66,14 +81,12 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
     // RLS zorgt dat je hier alleen je eigen rij terugkrijgt.
     const { data, error } = await supabase
       .from('profiles')
-      .select(
-        'id, full_name, username, avatar_url, date_of_birth, weight_kg, weight_public, consent_at, onboarded_at',
-      )
+      .select(PROFILE_SELECT)
       .eq('id', userId)
       .maybeSingle();
     if (latestUserId.current !== userId) return; // intussen is iemand anders ingelogd
     if (error) console.warn('Profiel laden mislukt:', error.message);
-    setProfile((data as Profile | null) ?? null);
+    setProfile(data ? toProfile(data) : null);
     setFetchedFor(userId);
   }, [userId]);
 
@@ -88,12 +101,10 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
         .from('profiles')
         .update(patch)
         .eq('id', userId)
-        .select(
-          'id, full_name, username, avatar_url, date_of_birth, weight_kg, weight_public, consent_at, onboarded_at',
-        )
+        .select(PROFILE_SELECT)
         .single();
       if (error) throw error;
-      setProfile(data as Profile);
+      setProfile(toProfile(data));
     },
     [userId],
   );
