@@ -29,4 +29,4 @@ export const backgroundImage: ImageSourcePropType | null = null;
  * Straks: zet je bestand in assets/videos/ en vervang null door
  *   require('../assets/videos/background.mp4')
  */
-export const backgroundVideo: VideoSource | null = null;
+export const backgroundVideo: VideoSource | null = require('../assets/videos/background.mp4');
