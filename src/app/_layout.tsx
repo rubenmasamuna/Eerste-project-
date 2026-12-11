@@ -28,6 +28,7 @@ function RootNavigator() {
 
   const profileComplete = !!profile?.onboarded_at;
   // Wachten op een aanvraag telt als "klaar": je mag de app al gebruiken.
+  const hasGender = !!profile?.gender;
   const hasHomeGym = !!profile?.home_gym_id || !!waiting;
 
   return (
@@ -38,15 +39,21 @@ function RootNavigator() {
       <Stack.Protected guard={!!session && !profileComplete}>
         <Stack.Screen name="onboarding" />
       </Stack.Protected>
-      <Stack.Protected guard={!!session && profileComplete && !hasHomeGym}>
+      <Stack.Protected guard={!!session && profileComplete && !hasGender}>
+        <Stack.Screen name="gender" />
+      </Stack.Protected>
+      <Stack.Protected guard={!!session && profileComplete && hasGender && !hasHomeGym}>
         <Stack.Screen name="choose-gym" />
       </Stack.Protected>
-      <Stack.Protected guard={!!session && profileComplete && hasHomeGym}>
+      <Stack.Protected guard={!!session && profileComplete && hasGender && hasHomeGym}>
         <Stack.Screen name="index" />
         <Stack.Screen name="profile" />
         <Stack.Screen name="map" />
+        <Stack.Screen name="clan" />
+        <Stack.Screen name="clans" />
+        <Stack.Screen name="create-clan" />
       </Stack.Protected>
-      <Stack.Protected guard={!!session && profileComplete}>
+      <Stack.Protected guard={!!session && profileComplete && hasGender}>
         <Stack.Screen name="request-gym" />
         <Stack.Screen name="my-requests" />
       </Stack.Protected>

@@ -17,8 +17,9 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { formatAddress } from '@/features/gyms/api';
 import { colors, radius } from '@/theme';
 
+import { GenderPicker } from './GenderPicker';
 import { removeOldAvatar, uploadAvatar } from './avatar';
-import { friendlyError, useProfile } from './ProfileProvider';
+import { friendlyError, useProfile, type Gender } from './ProfileProvider';
 import {
   checkBirthDate,
   formatBirthDateInput,
@@ -39,6 +40,7 @@ export function ProfileForm({ mode, onDone }: Props) {
 
   const [username, setUsername] = useState(profile?.username ?? '');
   const [birthDate, setBirthDate] = useState('');
+  const [gender, setGender] = useState<Gender | null>(profile?.gender ?? null);
   const [weight, setWeight] = useState(profile?.weight_kg != null ? String(profile.weight_kg) : '');
   const [weightPublic, setWeightPublic] = useState(profile?.weight_public ?? false);
   const [consent, setConsent] = useState(false);
@@ -59,6 +61,8 @@ export function ProfileForm({ mode, onDone }: Props) {
 
     const usernameError = validateUsername(username);
     if (usernameError) return setError(usernameError);
+
+    if (!gender) return setError('Kies een optie bij geslacht (je mag "zeg ik liever niet" kiezen).');
 
     const weightResult = parseWeight(weight);
     if (!weightResult.ok) return setError(weightResult.message);
@@ -92,6 +96,7 @@ export function ProfileForm({ mode, onDone }: Props) {
         username: username.trim(),
         weight_kg: weightResult.kg,
         weight_public: weightPublic,
+        gender,
         ...(uploadedUrl ? { avatar_url: uploadedUrl } : {}),
         ...(isOnboarding
           ? { date_of_birth: birthIso, consent_at: now, onboarded_at: now }
@@ -168,6 +173,8 @@ export function ProfileForm({ mode, onDone }: Props) {
           </View>
         ) : null}
 
+        <GenderPicker value={gender} onChange={setGender} disabled={busy} />
+
         <View style={styles.field}>
           <Text style={styles.label}>Lichaamsgewicht in kg (niet verplicht)</Text>
           <TextInput
@@ -201,7 +208,7 @@ export function ProfileForm({ mode, onDone }: Props) {
             <View style={{ flex: 1 }}>
               <Text style={styles.label}>Ik ga akkoord</Text>
               <Text style={styles.hint}>
-                Met het opslaan van mijn gegevens (naam, foto, geboortedatum en gewicht) zoals
+                Met het opslaan van mijn gegevens (naam, foto, geboortedatum, geslacht en gewicht) zoals
                 beschreven in de privacyverklaring. De verklaring volgt binnenkort.
               </Text>
             </View>

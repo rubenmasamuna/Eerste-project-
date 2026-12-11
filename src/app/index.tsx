@@ -55,6 +55,7 @@ export default function Welcome() {
           </View>
         ) : null}
         <Button title="Gyms op de kaart" onPress={() => router.push('/map')} fullWidth />
+        <Button title="Mijn clan" onPress={() => router.push('/clan')} fullWidth />
         <Button title="Gym ontbreekt? Vraag hem aan" variant="secondary" onPress={() => router.push('/request-gym')} fullWidth />
         <Button title="Mijn aanvragen" variant="secondary" onPress={() => router.push('/my-requests')} fullWidth />
         <Button title="Mijn profiel" variant="secondary" onPress={() => router.push('/profile')} fullWidth />
