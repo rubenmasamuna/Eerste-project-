@@ -31,7 +31,8 @@ export default function Welcome() {
         <Text style={styles.subtitle}>
           {profile?.home_gym ? `Word jij de beste van ${profile.home_gym.name}?` : 'Je bent ingelogd bij Gym Wars.'}
         </Text>
-        <Button title="Mijn profiel" onPress={() => router.push('/profile')} fullWidth />
+        <Button title="Gyms op de kaart" onPress={() => router.push('/map')} fullWidth />
+        <Button title="Mijn profiel" variant="secondary" onPress={() => router.push('/profile')} fullWidth />
         <Button title="Uitloggen" variant="secondary" onPress={onSignOut} fullWidth />
       </View>
     </Screen>

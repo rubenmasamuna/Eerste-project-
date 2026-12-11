@@ -5,6 +5,7 @@ import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { formatAddress, type Gym } from '@/features/gyms/api';
+import { GymMap } from '@/features/gyms/GymMap';
 import { GymPicker } from '@/features/gyms/GymPicker';
 import { friendlyError, useProfile } from '@/features/profile/ProfileProvider';
 import { colors } from '@/theme';
@@ -14,6 +15,7 @@ export default function ChooseGym() {
   const { signOut } = useAuth();
   const { updateProfile } = useProfile();
   const [busy, setBusy] = useState(false);
+  const [view, setView] = useState<'list' | 'map'>('list');
 
   function onSelect(gym: Gym) {
     const address = formatAddress(gym);
@@ -54,7 +56,25 @@ export default function ChooseGym() {
           Hier train je het vaakst. Je clan en je scoreboard horen straks bij deze gym.
         </Text>
       </View>
-      <GymPicker onSelect={onSelect} disabled={busy} />
+      <View style={styles.tabs}>
+        <View style={styles.tab}>
+          <Button
+            title="Zoeken"
+            variant={view === 'list' ? 'primary' : 'secondary'}
+            onPress={() => setView('list')}
+            fullWidth
+          />
+        </View>
+        <View style={styles.tab}>
+          <Button
+            title="Kaart"
+            variant={view === 'map' ? 'primary' : 'secondary'}
+            onPress={() => setView('map')}
+            fullWidth
+          />
+        </View>
+      </View>
+      {view === 'list' ? <GymPicker onSelect={onSelect} disabled={busy} /> : <GymMap onChoose={onSelect} disabled={busy} />}
       <Button title="Uitloggen" variant="ghost" onPress={onSignOut} />
     </Screen>
   );
@@ -64,4 +84,6 @@ const styles = StyleSheet.create({
   header: { paddingHorizontal: 24, paddingTop: 16, paddingBottom: 12, gap: 4 },
   title: { fontSize: 26, fontWeight: '800', color: colors.text },
   subtitle: { fontSize: 15, color: colors.textMuted },
+  tabs: { flexDirection: 'row', gap: 8, paddingHorizontal: 24, paddingBottom: 12 },
+  tab: { flex: 1 },
 });

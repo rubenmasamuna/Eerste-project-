@@ -43,6 +43,7 @@ function RootNavigator() {
       <Stack.Protected guard={!!session && profileComplete && hasHomeGym}>
         <Stack.Screen name="index" />
         <Stack.Screen name="profile" />
+        <Stack.Screen name="map" />
       </Stack.Protected>
     </Stack>
   );

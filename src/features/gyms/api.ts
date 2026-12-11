@@ -54,6 +54,22 @@ export async function findGymsNearMe(): Promise<NearbyGym[]> {
   return (data ?? []) as NearbyGym[];
 }
 
+export type MapGym = Gym & { lat: number; lon: number };
+
+/** Haalt alle gyms met locatie op voor de kaart. Supabase geeft maximaal 1000 per keer, dus in delen. */
+export async function fetchAllGyms(): Promise<MapGym[]> {
+  const pageSize = 1000;
+  const all: MapGym[] = [];
+  for (let from = 0; from < 50000; from += pageSize) {
+    const { data, error } = await supabase.rpc('gyms_all').range(from, from + pageSize - 1);
+    if (error) throw error;
+    const page = (data ?? []) as MapGym[];
+    all.push(...page);
+    if (page.length < pageSize) break;
+  }
+  return all;
+}
+
 export function formatDistance(meters: number): string {
   if (meters < 1000) return `${Math.round(meters / 10) * 10} m`;
   return `${(meters / 1000).toFixed(1).replace('.', ',')} km`;
