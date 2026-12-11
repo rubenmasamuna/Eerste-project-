@@ -25,7 +25,7 @@ export default function Welcome() {
     if (!waiting) return;
     try {
       await Share.share({
-        message: `Ik heb ${waiting.request_name} aangevraagd in Apex Society. Train jij daar ook? Steun de aanvraag in de app: Vorm een clan. Claim je gym.`,
+        message: `Ik heb ${waiting.request_name} aangevraagd in Apex Society. Train jij daar ook? Steun de aanvraag in de app.`,
       });
     } catch {
       // Delen geannuleerd of mislukt: niets aan de hand.
