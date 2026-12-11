@@ -39,7 +39,7 @@ export default function Login() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 12 },
-  logo: { width: '90%', aspectRatio: 1000 / 330 },
-  subtitle: { fontSize: 16, color: colors.textMuted, marginBottom: 32 },
+  logo: { width: '90%', aspectRatio: 1000 / 527 },
+  subtitle: { fontSize: 16, color: '#B8B8B8', marginBottom: 32 },
   error: { color: colors.danger, textAlign: 'center', marginTop: 12 },
 });
