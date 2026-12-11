@@ -4,17 +4,14 @@ import { Alert, ScrollView, StyleSheet, Text, TextInput, View } from 'react-nati
 
 import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
-import { CLAN_KIND_LABEL, createClan, kindAllowedFor, myClan, type ClanKind, type MyClan } from '@/features/clans/api';
+import { createClan, myClan, type MyClan } from '@/features/clans/api';
 import { friendlyError, useProfile } from '@/features/profile/ProfileProvider';
 import { colors } from '@/theme';
-
-const KINDS: ClanKind[] = ['mixed', 'women', 'men'];
 
 // Een clan oprichten bij je home gym.
 export default function CreateClan() {
   const { profile } = useProfile();
   const [name, setName] = useState('');
-  const [kind, setKind] = useState<ClanKind>('mixed');
   const [busy, setBusy] = useState(false);
   const [current, setCurrent] = useState<MyClan | null>(null);
 
@@ -27,7 +24,7 @@ export default function CreateClan() {
   async function submit() {
     setBusy(true);
     try {
-      await createClan(name, kind);
+      await createClan(name);
       router.replace('/clan');
     } catch (e) {
       Alert.alert('Clan starten mislukt', friendlyError(e));
@@ -73,27 +70,10 @@ export default function CreateClan() {
           <Text style={styles.hint}>3 tot 24 tekens. Aanstootgevende namen worden niet toegelaten.</Text>
         </View>
 
-        <View style={styles.field}>
-          <Text style={styles.label}>Type</Text>
-          {KINDS.map((k) => {
-            const allowed = kindAllowedFor(k, profile?.gender);
-            return (
-              <Button
-                key={k}
-                title={CLAN_KIND_LABEL[k]}
-                variant={kind === k ? 'primary' : 'secondary'}
-                disabled={!allowed || busy}
-                onPress={() => setKind(k)}
-                fullWidth
-              />
-            );
-          })}
-          <Text style={styles.hint}>
-            Het type kun je later niet wijzigen. Een clan "alleen vrouwen" of "alleen mannen" is alleen beschikbaar als
-            je dat in je profiel hebt ingevuld. Let op: iedereen die zo'n clan ziet, kan daaruit afleiden welk geslacht
-            de leden hebben gekozen.
-          </Text>
-        </View>
+        <Text style={styles.hint}>
+          Elke clan is gemengd. Jij beslist als leider wie erin komt: door spelers uit te nodigen en aanvragen goed te
+          keuren of af te wijzen.
+        </Text>
 
         <Button title="Clan starten" onPress={onCreate} busy={busy} fullWidth />
         <Button title="Terug" variant="ghost" onPress={() => router.back()} />

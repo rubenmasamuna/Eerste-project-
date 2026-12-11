@@ -15,9 +15,7 @@ import { supabase } from '@/lib/supabase';
 
 // Welke velden we ophalen, inclusief de gegevens van je home gym.
 const PROFILE_SELECT =
-  'id, full_name, username, avatar_url, date_of_birth, weight_kg, weight_public, gender, consent_at, onboarded_at, home_gym_id, home_gym:gyms!home_gym_id(id, name, city, street)';
-
-export type Gender = 'male' | 'female' | 'undisclosed';
+  'id, full_name, username, avatar_url, date_of_birth, weight_kg, weight_public, consent_at, onboarded_at, home_gym_id, home_gym:gyms!home_gym_id(id, name, city, street)';
 
 export type Profile = {
   id: string;
@@ -27,7 +25,6 @@ export type Profile = {
   date_of_birth: string | null;
   weight_kg: number | null;
   weight_public: boolean;
-  gender: Gender | null;
   consent_at: string | null;
   onboarded_at: string | null;
   home_gym_id: string | null;
@@ -60,7 +57,6 @@ export type ProfilePatch = Partial<
     | 'date_of_birth'
     | 'weight_kg'
     | 'weight_public'
-    | 'gender'
     | 'consent_at'
     | 'onboarded_at'
     | 'home_gym_id'

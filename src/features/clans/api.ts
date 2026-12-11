@@ -1,24 +1,8 @@
 import { supabase } from '@/lib/supabase';
 
-export type ClanKind = 'mixed' | 'women' | 'men';
-
-export const CLAN_KIND_LABEL: Record<ClanKind, string> = {
-  mixed: 'Gemengd',
-  women: 'Alleen vrouwen',
-  men: 'Alleen mannen',
-};
-
-/** Past dit type clan bij jouw profiel? (Zelfde regel als in de database.) */
-export function kindAllowedFor(kind: ClanKind, gender: string | null | undefined): boolean {
-  if (kind === 'mixed') return true;
-  if (kind === 'women') return gender === 'female';
-  return gender === 'male';
-}
-
 export type ClanListItem = {
   id: string;
   name: string;
-  kind: ClanKind;
   member_count: number;
   max_members: number;
   leader_username: string | null;
@@ -29,7 +13,6 @@ export type ClanListItem = {
 export type MyClan = {
   id: string;
   name: string;
-  kind: ClanKind;
   gym_id: string;
   gym_name: string;
   gym_city: string | null;
@@ -56,7 +39,6 @@ export type MyInvite = {
   request_id: string;
   clan_id: string;
   clan_name: string;
-  clan_kind: ClanKind;
   member_count: number;
   invited_at: string;
 };
@@ -93,7 +75,7 @@ export async function myJoinRequest(): Promise<MyJoinRequest | null> {
 export const myInvites = () => rpc<MyInvite[]>('my_invites');
 export const clanOpenRequests = (clanId: string) => rpc<OpenRequest[]>('clan_open_requests', { p_clan_id: clanId });
 
-export const createClan = (name: string, kind: ClanKind) => rpc<string>('create_clan', { p_name: name, p_kind: kind });
+export const createClan = (name: string) => rpc<string>('create_clan', { p_name: name });
 export const requestJoinClan = (clanId: string) => rpc<string>('request_join_clan', { p_clan_id: clanId });
 export const cancelJoinRequest = (requestId: string) => rpc<void>('cancel_join_request', { p_request_id: requestId });
 export const decideJoinRequest = (requestId: string, accept: boolean) =>

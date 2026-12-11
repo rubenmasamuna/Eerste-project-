@@ -52,7 +52,7 @@ Alle gyms in Nederland staan vanaf de lancering op de kaart; ontbrekende gyms vo
 
 Een clan heeft maximaal 25 leden, en iedere gebruiker zit in hooguit één clan.
 
-- **Type:** de oprichter kiest gemengd, alleen vrouwen of alleen mannen.
+- **Gemengd:** alle clans zijn gemengd en de app vraagt niet naar geslacht. De leider bepaalt zelf wie er lid wordt, door uit te nodigen en aanvragen goed te keuren of af te wijzen. Een clan kan dus in de praktijk alleen uit vrouwen of alleen uit mannen bestaan, zonder dat de app dat vastlegt.
 - **Lid worden:** op uitnodiging, of via een aanvraag die de leider goedkeurt. Vertrekt de leider, dan wijst die een opvolger aan. Doet hij dat niet, dan wordt het langstzittende lid leider.
 - **Home base:** de clan hoort bij een gym en strijdt op het scoreboard van die gym. Elk lid heeft verplicht dezelfde home gym als de clan. Van home gym wisselen kan 1x per seizoen en betekent dat je de clan verlaat. Je punten blijven tot het eind van het seizoen bij je oude clan.
 - **Profiel:** clannaam, logo, leden, behaalde titels en badges.

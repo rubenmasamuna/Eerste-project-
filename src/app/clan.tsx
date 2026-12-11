@@ -5,7 +5,6 @@ import { ActivityIndicator, Alert, Image, ScrollView, StyleSheet, Text, TextInpu
 import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
 import {
-  CLAN_KIND_LABEL,
   answerInvite,
   cancelJoinRequest,
   clanMembers,
@@ -162,7 +161,7 @@ export default function ClanScreen() {
           <>
             <Text style={styles.title}>{clan.name}</Text>
             <Text style={styles.meta}>
-              {CLAN_KIND_LABEL[clan.kind]} · {clan.gym_name}
+              {clan.gym_name}
               {clan.gym_city ? `, ${clan.gym_city}` : ''} · {clan.member_count} van {clan.max_members} leden
             </Text>
 
@@ -276,7 +275,7 @@ export default function ClanScreen() {
           <View key={inv.request_id} style={styles.card}>
             <Text style={styles.name}>{inv.clan_name}</Text>
             <Text style={styles.meta}>
-              {CLAN_KIND_LABEL[inv.clan_kind]} · {inv.member_count} leden
+              {inv.member_count} leden
             </Text>
             <Button title="Accepteren" onPress={() => onAnswerInvite(inv, true)} disabled={busy} fullWidth />
             <Button title="Weigeren" variant="secondary" onPress={() => onAnswerInvite(inv, false)} disabled={busy} fullWidth />

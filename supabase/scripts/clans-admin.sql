@@ -2,7 +2,7 @@
 -- en klik op Run. Vervang tekst tussen < > door je eigen waarde (zonder de < >).
 
 -- Alle clans met aantal leden:
-select c.id, c.name, c.kind, g.name as gym, count(m.user_id) as leden
+select c.id, c.name, g.name as gym, count(m.user_id) as leden
 from public.clans c
 join public.gyms g on g.id = c.gym_id
 left join public.clan_members m on m.clan_id = c.id
