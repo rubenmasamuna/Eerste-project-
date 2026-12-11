@@ -45,6 +45,7 @@ function RootNavigator() {
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="edit-profile" />
         <Stack.Screen name="settings" />
+        <Stack.Screen name="user/[id]" />
         <Stack.Screen name="clans" />
         <Stack.Screen name="create-clan" />
       </Stack.Protected>

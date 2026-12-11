@@ -1,6 +1,6 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ActivityIndicator, Alert, Image, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Alert, Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
@@ -194,7 +194,14 @@ export default function ClanScreen() {
 
             <Text style={styles.section}>Leden</Text>
             {members.map((m) => (
-              <View key={m.user_id} style={styles.row}>
+              <Pressable
+                key={m.user_id}
+                style={styles.row}
+                onPress={() =>
+                  m.user_id === profile?.id
+                    ? router.navigate('/profile')
+                    : router.push({ pathname: '/user/[id]', params: { id: m.user_id } })
+                }>
                 <Avatar uri={m.avatar_url} />
                 <View style={{ flex: 1 }}>
                   <Text style={styles.name}>
@@ -203,7 +210,7 @@ export default function ClanScreen() {
                   </Text>
                   {m.weight_kg != null ? <Text style={styles.meta}>{m.weight_kg} kg</Text> : null}
                 </View>
-              </View>
+              </Pressable>
             ))}
 
             {clan.is_leader ? (
