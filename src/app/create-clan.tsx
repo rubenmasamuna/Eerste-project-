@@ -90,7 +90,8 @@ export default function CreateClan() {
           })}
           <Text style={styles.hint}>
             Het type kun je later niet wijzigen. Een clan "alleen vrouwen" of "alleen mannen" is alleen beschikbaar als
-            je dat in je profiel hebt ingevuld.
+            je dat in je profiel hebt ingevuld. Let op: iedereen die zo'n clan ziet, kan daaruit afleiden welk geslacht
+            de leden hebben gekozen.
           </Text>
         </View>
 
