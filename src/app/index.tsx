@@ -37,7 +37,7 @@ export default function Welcome() {
     <Screen animated>
       <ScrollView contentContainerStyle={styles.container}>
         <View style={styles.logo}>
-          <Logo fraction={0.42} />
+          <Logo fraction={0.6} />
         </View>
         {profile?.avatar_url ? (
           <Image source={{ uri: profile.avatar_url }} style={styles.avatar} />

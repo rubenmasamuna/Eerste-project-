@@ -28,7 +28,7 @@ export default function Login() {
     <Screen animated dim={0.2}>
       <View style={styles.container}>
         <View style={styles.logo}>
-          <Logo fraction={0.45} />
+          <Logo fraction={0.65} />
         </View>
 
         <Button title="Inloggen met Google" onPress={onPress} busy={busy} fullWidth />
