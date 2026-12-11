@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
@@ -26,7 +26,7 @@ export default function Login() {
   return (
     <Screen animated dim={0.2}>
       <View style={styles.container}>
-        <Text style={styles.title}>Gym Wars</Text>
+        <Image source={require('../../assets/images/logo.png')} style={styles.logo} resizeMode="contain" />
         <Text style={styles.subtitle}>Vorm een clan. Claim je gym.</Text>
 
         <Button title="Inloggen met Google" onPress={onPress} busy={busy} fullWidth />
@@ -39,7 +39,7 @@ export default function Login() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 12 },
-  title: { fontSize: 40, fontWeight: '900', color: colors.text },
+  logo: { width: '90%', aspectRatio: 1000 / 330 },
   subtitle: { fontSize: 16, color: colors.textMuted, marginBottom: 32 },
   error: { color: colors.danger, textAlign: 'center', marginTop: 12 },
 });

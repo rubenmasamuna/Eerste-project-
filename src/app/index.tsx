@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Alert, Image, Share, StyleSheet, Text, View } from 'react-native';
+import { Alert, Image, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
@@ -34,7 +34,8 @@ export default function Welcome() {
 
   return (
     <Screen animated>
-      <View style={styles.container}>
+      <ScrollView contentContainerStyle={styles.container}>
+        <Image source={require('../../assets/images/logo.png')} style={styles.logo} resizeMode="contain" />
         {profile?.avatar_url ? (
           <Image source={{ uri: profile.avatar_url }} style={styles.avatar} />
         ) : null}
@@ -60,13 +61,14 @@ export default function Welcome() {
         <Button title="Mijn aanvragen" variant="secondary" onPress={() => router.push('/my-requests')} fullWidth />
         <Button title="Mijn profiel" variant="secondary" onPress={() => router.push('/profile')} fullWidth />
         <Button title="Uitloggen" variant="secondary" onPress={onSignOut} fullWidth />
-      </View>
+      </ScrollView>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 12 },
+  container: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 12 },
+  logo: { width: '85%', aspectRatio: 1000 / 330, marginBottom: 8 },
   avatar: {
     width: 96,
     height: 96,
