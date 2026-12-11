@@ -46,3 +46,6 @@ example
 .env
 .env.*
 !.env.example
+
+# gegenereerde importbestanden
+/scripts/out/
