@@ -26,6 +26,7 @@ function LoopingVideo({ source }: { source: VideoSource }) {
         contentFit="cover"
         nativeControls={false}
         allowsPictureInPicture={false}
+        surfaceType="textureView"
         pointerEvents="none"
       />
       <View style={[StyleSheet.absoluteFill, styles.overlay]} pointerEvents="none" />
