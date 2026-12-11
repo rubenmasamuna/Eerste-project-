@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
+import { Logo } from '@/components/Logo';
 import { Screen } from '@/components/Screen';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { colors } from '@/theme';
@@ -26,7 +27,9 @@ export default function Login() {
   return (
     <Screen animated dim={0.2}>
       <View style={styles.container}>
-        <Image source={require('../../assets/images/logo.png')} style={styles.logo} resizeMode="contain" />
+        <View style={styles.logo}>
+          <Logo fraction={0.3} />
+        </View>
 
         <Button title="Inloggen met Google" onPress={onPress} busy={busy} fullWidth />
 
@@ -38,6 +41,6 @@ export default function Login() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 12 },
-  logo: { width: '30%', aspectRatio: 1000 / 527, marginBottom: 24 },
+  logo: { marginBottom: 24 },
   error: { color: colors.danger, textAlign: 'center', marginTop: 12 },
 });

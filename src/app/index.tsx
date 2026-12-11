@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { Alert, Image, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Button';
+import { Logo } from '@/components/Logo';
 import { Screen } from '@/components/Screen';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useProfile } from '@/features/profile/ProfileProvider';
@@ -35,7 +36,9 @@ export default function Welcome() {
   return (
     <Screen animated>
       <ScrollView contentContainerStyle={styles.container}>
-        <Image source={require('../../assets/images/logo.png')} style={styles.logo} resizeMode="contain" />
+        <View style={styles.logo}>
+          <Logo fraction={0.28} />
+        </View>
         {profile?.avatar_url ? (
           <Image source={{ uri: profile.avatar_url }} style={styles.avatar} />
         ) : null}
@@ -68,7 +71,7 @@ export default function Welcome() {
 
 const styles = StyleSheet.create({
   container: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 12 },
-  logo: { width: '28%', aspectRatio: 1000 / 527, marginBottom: 8 },
+  logo: { marginBottom: 8 },
   avatar: {
     width: 96,
     height: 96,
