@@ -68,7 +68,7 @@ export default function Welcome() {
 
 const styles = StyleSheet.create({
   container: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 12 },
-  logo: { width: '55%', aspectRatio: 1000 / 527, marginBottom: 8 },
+  logo: { width: '28%', aspectRatio: 1000 / 527, marginBottom: 8 },
   avatar: {
     width: 96,
     height: 96,
