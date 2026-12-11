@@ -58,6 +58,9 @@ async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
 export const profilePosts = (userId: string, before?: string) =>
   rpc<PostItem[]>('profile_posts', { p_user_id: userId, p_limit: PAGE_SIZE, p_before: before ?? null });
 
+export const timelinePosts = (before?: string) =>
+  rpc<PostItem[]>('timeline_posts', { p_limit: PAGE_SIZE, p_before: before ?? null });
+
 export async function publicProfile(userId: string): Promise<PublicProfile | null> {
   const rows = await rpc<PublicProfile[] | null>('public_profile', { p_user_id: userId });
   return rows?.[0] ?? null;

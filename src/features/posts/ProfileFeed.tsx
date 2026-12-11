@@ -5,12 +5,13 @@ import { Button } from '@/components/Button';
 import { friendlyError } from '@/features/profile/ProfileProvider';
 import { colors } from '@/theme';
 
-import { PAGE_SIZE, profilePosts, signedImageUrls, type PostItem } from './api';
+import { PAGE_SIZE, profilePosts, signedImageUrls, timelinePosts, type PostItem } from './api';
 import { Composer } from './Composer';
 import { PostCard } from './PostCard';
 
 type Props = {
-  userId: string;
+  /** Van wie de berichten zijn. Laat je dit weg, dan toont de lijst de tijdlijn van je gym. */
+  userId?: string;
   meId: string;
   /** Alles wat boven de berichten staat (bijvoorbeeld de profielkop). */
   header: React.ReactNode;
@@ -21,7 +22,7 @@ type Props = {
   onRefresh?: () => void;
 };
 
-// Lijst met berichten van een profiel, met de profielkop en het invoervak bovenaan.
+// Lijst met berichten (van een profiel, of de tijdlijn van je gym), met een kop en het invoervak bovenaan.
 export function ProfileFeed({ userId, meId, header, showComposer, refreshKey = 0, onRefresh }: Props) {
   const [posts, setPosts] = useState<PostItem[] | null>(null);
   const [urls, setUrls] = useState<Record<string, string>>({});
@@ -40,10 +41,15 @@ export function ProfileFeed({ userId, meId, header, showComposer, refreshKey = 0
     }
   }, []);
 
+  const fetchPage = useCallback(
+    (before?: string) => (userId ? profilePosts(userId, before) : timelinePosts(before)),
+    [userId],
+  );
+
   const load = useCallback(async () => {
     try {
       setError(null);
-      const items = await profilePosts(userId);
+      const items = await fetchPage();
       setPosts(items);
       setHasMore(items.length === PAGE_SIZE);
       await addUrls(items);
@@ -51,7 +57,7 @@ export function ProfileFeed({ userId, meId, header, showComposer, refreshKey = 0
       setError(friendlyError(e));
       setPosts((old) => old ?? []);
     }
-  }, [userId, addUrls]);
+  }, [fetchPage, addUrls]);
 
   useEffect(() => {
     load();
@@ -68,7 +74,7 @@ export function ProfileFeed({ userId, meId, header, showComposer, refreshKey = 0
     if (!posts || posts.length === 0) return;
     setLoadingMore(true);
     try {
-      const items = await profilePosts(userId, posts[posts.length - 1].created_at);
+      const items = await fetchPage(posts[posts.length - 1].created_at);
       setPosts([...posts, ...items]);
       setHasMore(items.length === PAGE_SIZE);
       await addUrls(items);
@@ -104,7 +110,7 @@ export function ProfileFeed({ userId, meId, header, showComposer, refreshKey = 0
         posts === null ? (
           <ActivityIndicator color={colors.accent} style={{ marginTop: 24 }} />
         ) : (
-          <Text style={styles.empty}>Nog geen berichten.</Text>
+          <Text style={styles.empty}>{userId ? 'Nog geen berichten.' : 'Nog geen berichten in je gym. Plaats het eerste!'}</Text>
         )
       }
       ListFooterComponent={
